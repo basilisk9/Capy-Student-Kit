@@ -1,0 +1,24 @@
+# Local secrets and relay runtime state — never commit these
+.env
+.env.*
+!.env.example
+state.json
+relay.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local scratch
+*.tmp
