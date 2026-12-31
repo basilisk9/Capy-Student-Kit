@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capy beyond coding: a student's field guide</title>
+  <meta name="description" content="A practical field guide to using Capy beyond coding: one Captain, a thread per arena, and a Drive context ledger for school, SAT prep, scholarships, internships, and a Jarvis-style assistant at $0 on free-with-ads models.">
+  <style>
+    /* capy:page:start */
+/* Standalone page base stylesheet (inlined by scripts/inline.mjs).
+   Colors resolve from the viewer's theme variables first, then default light/dark tokens via light-dark(). */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: var(--capy-bg, light-dark(#ffffff, #09090a));
+  --panel: var(--capy-panel, light-dark(#f6f6f8, #121213));
+  --card: var(--capy-card, light-dark(#ffffff, #18181a));
+  --card-hover: var(--capy-card-hover, light-dark(#f4f4f6, #1f1f20));
+  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
+  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
+  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04)));
+  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  --input: var(--capy-input, var(--card));
+  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
+  --button-hover: var(--capy-button-hover, light-dark(#f4f4f6, rgba(255, 255, 255, 0.1)));
+  --fill-strong: light-dark(#e1e1e3, #353537);
+  --overlay: light-dark(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
+
+  --text: var(--capy-text, light-dark(#18181b, #ebebec));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#626268, #a3a3a6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#76767c, #8e8e93));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#a4a4a8, #5d5d60));
+  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+
+  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
+  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.14)));
+  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.2)));
+
+  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
+  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary-text: var(--capy-primary-text, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ring: var(--primary);
+  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
+  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
+  --warning: var(--capy-warning-fg, light-dark(#946900, #e8c547));
+  --warning-fg: var(--warning);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
+  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+
+  --chart-1: var(--capy-chart-1, var(--primary));
+  --chart-2: var(--capy-chart-2, light-dark(#c9c9cf, #5a5a64));
+  --chart-grid: var(--border-1);
+
+  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-card:
+    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+  --sh-overlay:
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-card: 10px;
+  --radius-panel: 10px;
+
+  --font-sans:
+    Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 450;
+  font-feature-settings: "cv01", "cv05", "cv08", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 560;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+strong,
+b {
+  font-weight: 560;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted-1);
+}
+
+/* Charts drawn by chart.js; sit directly on the page canvas. */
+.chart {
+  padding: 8px 0 4px;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.chart-head p {
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+.chart .plot {
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .zero {
+  stroke: var(--border-2);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart .axis {
+  fill: var(--muted-2);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.chart .legend {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 1em;
+}
+.chart .bar {
+  fill: var(--chart-2);
+}
+.chart .bar.hot {
+  fill: var(--chart-1);
+}
+.chart .line {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart .line.muted {
+  stroke: var(--chart-2);
+}
+.chart .area {
+  fill: color-mix(in srgb, var(--chart-1) 10%, transparent);
+}
+.chart .dot {
+  fill: var(--chart-1);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart .label {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chart .label.muted {
+  fill: light-dark(#525259, #c4c4ca);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Capy page stylesheet: documents, reports, dashboards, comparisons. Goes under style.css in the same <style>. */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 40px 96px;
+}
+.page.wide {
+  max-width: 1200px;
+}
+.prose,
+.doc-head,
+.page > p,
+.page > ul,
+.page > ol,
+section > p,
+section > ul,
+section > ol,
+section > h2,
+section > h3,
+section > .intro {
+  max-width: 680px;
+}
+
+.doc-head {
+  margin: 0 0 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head:has(+ .contents),
+.doc-head:has(+ .stats),
+.doc-head:has(+ section > .stats:first-child) {
+  margin-bottom: 28px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.kicker {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted-1);
+}
+.title {
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+.lede {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted-1);
+}
+.lede strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.byline {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+
+section {
+  margin-top: 56px;
+  scroll-margin-top: 28px;
+}
+.doc-head + section,
+.contents + section {
+  margin-top: 0;
+}
+section > h2,
+.h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+section > h2 + *,
+.h2 + * {
+  margin-top: 14px;
+}
+.intro,
+section > .lede {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  margin: 32px 0 0;
+  scroll-margin-top: 28px;
+}
+h3 + * {
+  margin-top: 8px;
+}
+section > p + p,
+.prose > p + p,
+section > :is(ul, ol, pre, blockquote) + p {
+  margin-top: 16px;
+}
+section ul,
+section ol,
+.prose ul,
+.prose ol {
+  margin: 16px 0 0;
+  padding-left: 1.3em;
+}
+section li + li,
+.prose li + li {
+  margin-top: 8px;
+}
+li::marker {
+  color: var(--muted-3);
+}
+section > * + .block,
+.block + * {
+  margin-top: 32px;
+}
+.block {
+  margin-top: 32px;
+}
+
+:not(pre) > code {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--secondary);
+  font-size: 0.86em;
+}
+pre {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+blockquote {
+  margin: 24px 0 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border-2);
+  color: var(--muted-1);
+  font-size: 17px;
+}
+hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--border-1);
+}
+
+.contents {
+  max-width: 680px;
+  margin: 0 0 48px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.doc-head + .contents {
+  margin-top: 0;
+}
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  columns: 2;
+  column-gap: 48px;
+  counter-reset: c;
+}
+.contents li {
+  break-inside: avoid;
+  counter-increment: c;
+}
+.contents a {
+  display: flex;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-1);
+  text-decoration: none;
+}
+.contents a::before {
+  content: counter(c, decimal-leading-zero);
+  flex: none;
+  color: var(--muted-3);
+  font-variant-numeric: tabular-nums;
+}
+.contents a:hover {
+  color: var(--text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px 44px;
+}
+.cols.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.col {
+  min-width: 0;
+}
+.col > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.col > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.col > * + * {
+  margin-top: 6px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-1);
+  background: var(--panel);
+}
+.card > h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.card > p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.card > * + * {
+  margin-top: 6px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.cards.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.note {
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-1);
+}
+.note > strong:first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 560;
+}
+.note[data-kind="warning"] > strong:first-child {
+  color: var(--warning);
+}
+.note[data-kind="danger"] > strong:first-child {
+  color: var(--destructive);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border-1);
+  border-bottom: 1px solid var(--border-1);
+}
+.stat {
+  min-width: 0;
+}
+.stat .label {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted-1);
+}
+.stat .value {
+  margin-top: 8px;
+  font-size: 36px;
+  line-height: 1.05;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stat .value small,
+.stat .value .unit {
+  margin-left: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted-1);
+}
+.stat .delta {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.good,
+.up,
+.compare td.good,
+.compare td.up {
+  color: var(--success);
+}
+.bad,
+.down,
+.compare td.bad,
+.compare td.down {
+  color: var(--destructive);
+}
+
+.table {
+  overflow-x: auto;
+}
+.table.card {
+  padding: 8px 20px 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+th {
+  padding: 12px 16px 10px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-1);
+  border-bottom: 1px solid var(--border-2);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-1);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+td.lead {
+  font-weight: 500;
+}
+.caption,
+figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+
+.compare th.pick,
+.compare td.pick {
+  color: var(--text);
+}
+.compare th.pick {
+  color: var(--primary-ink);
+}
+.compare td {
+  color: var(--muted-1);
+}
+.compare td.lead {
+  color: var(--text);
+}
+
+figure {
+  margin: 0;
+}
+.diagram {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.diagram .node {
+  fill: var(--panel);
+  stroke: var(--border-3);
+  stroke-width: 1;
+}
+.diagram .node.hot {
+  stroke: var(--primary);
+}
+.diagram .node.warn {
+  stroke: var(--warning);
+}
+.diagram .node.danger {
+  stroke: var(--destructive);
+}
+.diagram .edge {
+  fill: none;
+  stroke: var(--muted-3);
+  stroke-width: 1.25;
+}
+.diagram .edge.hot {
+  stroke: var(--primary);
+}
+.diagram .edge.warn {
+  stroke: var(--warning);
+}
+.diagram .edge.danger {
+  stroke: var(--destructive);
+}
+.diagram .arrow {
+  fill: var(--muted-3);
+}
+.diagram .arrow.hot {
+  fill: var(--primary);
+}
+.diagram .arrow.warn {
+  fill: var(--warning);
+}
+.diagram .arrow.danger {
+  fill: var(--destructive);
+}
+.diagram .t {
+  fill: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.diagram .s {
+  fill: var(--muted-1);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+dialog.lightbox {
+  max-width: min(94vw, 1320px);
+  max-height: 92vh;
+  padding: 12px;
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--sh-overlay);
+}
+dialog.lightbox::backdrop {
+  background: var(--overlay);
+}
+dialog.lightbox img {
+  max-height: 82vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+.on-dark {
+  display: none;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .on-light {
+    display: none;
+  }
+  :root:not([data-theme]) .on-dark {
+    display: block;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--section);
+}
+.tabs button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"],
+.tabs button[aria-pressed="true"],
+.tabs button.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--sh-plate);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-1);
+}
+.timeline li:last-child {
+  border-bottom: 1px solid var(--border-1);
+}
+.timeline .when {
+  font-size: 14px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.timeline .what {
+  font-weight: 560;
+}
+.timeline .detail {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--muted-1);
+}
+.timeline li[data-state="current"] .when {
+  color: var(--primary-ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 2px;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--badge-dot, var(--muted-3));
+}
+.badge[data-color="accent"] {
+  --badge-dot: var(--primary);
+}
+.badge[data-color="success"] {
+  --badge-dot: var(--success);
+}
+.badge[data-color="warning"] {
+  --badge-dot: var(--warning);
+}
+.badge[data-color="danger"] {
+  --badge-dot: var(--destructive);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow:
+    0 0 0 0.5px var(--border-2),
+    0 1px 0 var(--border-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footnotes {
+  max-width: 680px;
+  margin-top: 56px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.page > footer {
+  max-width: 680px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-1);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.footnotes li + li {
+  margin-top: 6px;
+}
+sup {
+  line-height: 0;
+  font-size: 11px;
+}
+sup a {
+  text-decoration: none;
+  padding: 0 1px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .cols.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 40px 20px 80px;
+  }
+  .doc-head {
+    margin-bottom: 40px;
+  }
+  .title {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  section {
+    margin-top: 48px;
+  }
+  section > h2,
+  .h2 {
+    font-size: 22px;
+  }
+  .contents {
+    display: none;
+  }
+  .split,
+  .shot-pair,
+  .cols.two,
+  .cols.three,
+  .cols.four,
+  .cards.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding: 18px 0;
+  }
+  .stat .value {
+    font-size: 28px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .table.card {
+    padding: 4px 16px;
+  }
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline .detail {
+    grid-column: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .stats,
+  .chart,
+  .diagram,
+  .note,
+  .card,
+  pre {
+    break-inside: avoid;
+  }
+  section > h2,
+  h3 {
+    break-after: avoid;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+  @page {
+    margin: 0.75in;
+  }
+}
+/* capy:page:end */
+
+    /* Page-specific additions (token-only). */
+    .stats + .contents {
+      margin-top: 32px;
+    }
+    .uc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+    .uc-head h3 {
+      flex: 1 1 auto;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .uc-head .badge {
+      flex: none;
+    }
+    .uc-rank {
+      flex: none;
+      font-size: 13px;
+      font-weight: 560;
+      letter-spacing: 0.02em;
+      color: var(--primary-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .card > .uc-what {
+      margin-top: 10px;
+    }
+    .uc-meta {
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .uc-meta dt {
+      font-size: 12.5px;
+      font-weight: 560;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .uc-meta dd {
+      margin: 2px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted-1);
+    }
+    .card > .uc-fact {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-1);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-1);
+    }
+    .diagram .wide {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+    }
+    .diagram .narrow {
+      display: none;
+      width: 100%;
+      height: auto;
+    }
+    @media (max-width: 760px) {
+      .diagram .wide {
+        display: none;
+      }
+      .diagram .narrow {
+        display: block;
+      }
+      .table table {
+        min-width: 560px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="doc-head">
+      <p class="kicker">Capy Ambassador artifact</p>
+      <h1 class="title">Capy beyond coding: a student's field guide</h1>
+      <p class="lede">Capy markets itself as coding infrastructure, but what it actually gives a student is a persistent, phone-reachable agent crew for <strong>$0</strong>: one Captain, a thread per arena, and a Drive ledger of plain files every thread reads and updates. Message it from the Capy app and it runs school, SAT prep, scholarships, internships, and a Jarvis-style assistant.</p>
+      <p class="byline">Janmejay Khandelwal, December 31, 2026</p>
+    </header>
+
+    <div class="stats block">
+      <div class="stat">
+        <div class="label">Cost of the stack</div>
+        <div class="value">$0</div>
+        <div class="delta">Captain, crew threads, subagents, and Drive memory on free-with-ads models, messaged from the Capy app</div>
+      </div>
+      <div class="stat">
+        <div class="label">Ranked use cases</div>
+        <div class="value">8</div>
+        <div class="delta">Ordered by leverage and deadline proximity, not by novelty</div>
+      </div>
+      <div class="stat">
+        <div class="label">Patterns reviewed</div>
+        <div class="value">21</div>
+        <div class="delta">19 working patterns and 2 hype checks across Capy and adjacent agent platforms</div>
+      </div>
+      <div class="stat">
+        <div class="label">Dates checked</div>
+        <div class="value">Dec 30 <small>2026</small></div>
+        <div class="delta">Deadlines, prices, and program details verified on official pages; re-verify before acting</div>
+      </div>
+    </div>
+
+    <nav class="contents" aria-label="Contents">
+      <ol>
+        <li><a href="#idea">One Captain, a thread per arena, a ledger</a></li>
+        <li><a href="#rules">The rules that decide the architecture</a></li>
+        <li><a href="#use-cases">Eight use cases, ranked by leverage</a></li>
+        <li><a href="#evidence">What the evidence says works</a></li>
+        <li><a href="#this-week">Start this week</a></li>
+        <li><a href="#limits">What Capy can't do yet</a></li>
+      </ol>
+    </nav>
+
+    <section id="idea">
+      <h2>One Captain, a thread per arena, a ledger</h2>
+      <p class="intro">Capy's own <a href="https://capy.ai/features/captains" target="_blank" rel="noopener">Captains page</a> calls it &ldquo;Captains beyond code&rdquo;: research reports, a daily scorecard, changelogs, a support queue. The people getting real non-coding value out of Capy converged on the same shape.</p>
+      <blockquote>One Captain, a thread per arena, and a Drive context ledger of plain files. That is the whole architecture, and it costs <strong>$0</strong> on free-with-ads models when you message it from the Capy app.</blockquote>
+
+      <figure class="diagram block">
+        <svg class="wide" viewBox="0 0 720 264" role="img" aria-label="You message the Captain from the Capy app; the Captain routes work to four arena threads; every thread reads and writes the same Drive context ledger.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path class="arrow" d="M0,1 L9,5 L0,9 Z"/>
+            </marker>
+          </defs>
+          <rect class="node hot" x="140" y="8" width="180" height="56" rx="6"/>
+          <text class="t" x="230" y="33" text-anchor="middle">You, in the Capy app</text>
+          <text class="s" x="230" y="50" text-anchor="middle">phone browser or desktop</text>
+          <rect class="node" x="420" y="8" width="180" height="56" rx="6"/>
+          <text class="t" x="510" y="33" text-anchor="middle">Captain</text>
+          <text class="s" x="510" y="50" text-anchor="middle">persona, rules, crew</text>
+          <path class="edge hot" d="M320,36 L412,36" marker-end="url(#arr)"/>
+
+          <path class="edge" d="M510,64 L510,86 M100.5,86 L619.5,86"/>
+          <path class="edge" d="M100.5,86 L100.5,104" marker-end="url(#arr)"/>
+          <path class="edge" d="M273.5,86 L273.5,104" marker-end="url(#arr)"/>
+          <path class="edge" d="M446.5,86 L446.5,104" marker-end="url(#arr)"/>
+          <path class="edge" d="M619.5,86 L619.5,104" marker-end="url(#arr)"/>
+
+          <rect class="node" x="20" y="112" width="161" height="56" rx="6"/>
+          <text class="t" x="100.5" y="136" text-anchor="middle">SAT War Room</text>
+          <text class="s" x="100.5" y="153" text-anchor="middle">error log and drills</text>
+          <rect class="node" x="193" y="112" width="161" height="56" rx="6"/>
+          <text class="t" x="273.5" y="136" text-anchor="middle">Internship HQ</text>
+          <text class="s" x="273.5" y="153" text-anchor="middle">targets and outreach</text>
+          <rect class="node" x="366" y="112" width="161" height="56" rx="6"/>
+          <text class="t" x="446.5" y="136" text-anchor="middle">College List</text>
+          <text class="s" x="446.5" y="153" text-anchor="middle">schools and A-G audit</text>
+          <rect class="node" x="539" y="112" width="161" height="56" rx="6"/>
+          <text class="t" x="619.5" y="136" text-anchor="middle">School Brief</text>
+          <text class="s" x="619.5" y="153" text-anchor="middle">Monday admin brief</text>
+
+          <path class="edge" d="M100.5,168 L100.5,196" marker-end="url(#arr)"/>
+          <path class="edge" d="M273.5,168 L273.5,196" marker-end="url(#arr)"/>
+          <path class="edge" d="M446.5,168 L446.5,196" marker-end="url(#arr)"/>
+          <path class="edge" d="M619.5,168 L619.5,196" marker-end="url(#arr)"/>
+
+          <rect class="node" x="20" y="204" width="680" height="52" rx="6"/>
+          <text class="t" x="360" y="227" text-anchor="middle">Drive context ledger</text>
+          <text class="s" x="360" y="244" text-anchor="middle">profile.md, deadlines.md, sat/error-log.csv, pipeline/opportunities.csv, memory/log.md</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 340 430" role="img" aria-label="You message the Captain from the Capy app; the Captain routes work to four arena threads; every thread reads and writes the same Drive context ledger.">
+          <defs>
+            <marker id="arrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path class="arrow" d="M0,1 L9,5 L0,9 Z"/>
+            </marker>
+          </defs>
+          <rect class="node hot" x="70" y="4" width="200" height="46" rx="6"/>
+          <text class="t" x="170" y="25" text-anchor="middle">You, in the Capy app</text>
+          <text class="s" x="170" y="40" text-anchor="middle">phone browser or desktop</text>
+          <path class="edge hot" d="M170,50 L170,62" marker-end="url(#arrn)"/>
+
+          <rect class="node" x="70" y="68" width="200" height="46" rx="6"/>
+          <text class="t" x="170" y="89" text-anchor="middle">Captain</text>
+          <text class="s" x="170" y="104" text-anchor="middle">persona, rules, crew</text>
+
+          <path class="edge" d="M170,114 L170,132 M18,132 L170,132 M18,132 L18,327"/>
+          <path class="edge" d="M18,171 L24,171" marker-end="url(#arrn)"/>
+          <path class="edge" d="M18,223 L24,223" marker-end="url(#arrn)"/>
+          <path class="edge" d="M18,275 L24,275" marker-end="url(#arrn)"/>
+          <path class="edge" d="M18,327 L24,327" marker-end="url(#arrn)"/>
+
+          <rect class="node" x="30" y="150" width="280" height="42" rx="6"/>
+          <text class="t" x="170" y="168" text-anchor="middle">SAT War Room</text>
+          <text class="s" x="170" y="183" text-anchor="middle">error log and drills</text>
+          <rect class="node" x="30" y="202" width="280" height="42" rx="6"/>
+          <text class="t" x="170" y="220" text-anchor="middle">Internship HQ</text>
+          <text class="s" x="170" y="235" text-anchor="middle">targets and outreach</text>
+          <rect class="node" x="30" y="254" width="280" height="42" rx="6"/>
+          <text class="t" x="170" y="272" text-anchor="middle">College List</text>
+          <text class="s" x="170" y="287" text-anchor="middle">schools and A-G audit</text>
+          <rect class="node" x="30" y="306" width="280" height="42" rx="6"/>
+          <text class="t" x="170" y="324" text-anchor="middle">School Brief</text>
+          <text class="s" x="170" y="339" text-anchor="middle">Monday admin brief</text>
+
+          <path class="edge" d="M310,171 L320,171" marker-end="url(#arrn)"/>
+          <path class="edge" d="M310,223 L320,223" marker-end="url(#arrn)"/>
+          <path class="edge" d="M310,275 L320,275" marker-end="url(#arrn)"/>
+          <path class="edge" d="M310,327 L320,327" marker-end="url(#arrn)"/>
+          <path class="edge" d="M322,171 L322,396"/>
+          <path class="edge" d="M322,396 L316,396" marker-end="url(#arrn)"/>
+
+          <rect class="node" x="30" y="372" width="280" height="48" rx="6"/>
+          <text class="t" x="170" y="393" text-anchor="middle">Drive context ledger</text>
+          <text class="s" x="170" y="409" text-anchor="middle">profile, deadlines, trackers, error log</text>
+        </svg>
+        <figcaption>Four arena threads are examples; add one per arena. The Captain routes work into threads, and every thread reads and writes the same Drive ledger.</figcaption>
+      </figure>
+
+      <div class="cols three block">
+        <div class="col">
+          <h3>The Captain</h3>
+          <p>A named, persistent bot with persona rules in <code>AGENTS.md</code> and crew rules in <code>CREW.md</code>. It holds the goals and routes work to its crew threads. Give it a project and point it at This PC so crew work carries no machine-time charge.</p>
+        </div>
+        <div class="col">
+          <h3>A thread per arena</h3>
+          <p>One long-lived thread per job, such as SAT War Room, Internship HQ, College List, or School Brief, plus subagents when you want parallel research. Threads carry the context a Captain forgets.</p>
+        </div>
+        <div class="col">
+          <h3>The context ledger</h3>
+          <p>Plain files in Drive that every thread reads and updates: <code>profile.md</code>, <code>deadlines.md</code>, <code>sat/error-log.csv</code>, <code>pipeline/opportunities.csv</code>, <code>memory/log.md</code>. This is what makes the next thread smarter than the last.</p>
+        </div>
+      </div>
+
+      <h3>Why this shape</h3>
+      <p>A 15-year-old founder who runs one Captain per project for SEO, newsletter, content, benchmarks, and SDKs reports that Captains forget things and threads hold context better. A heavy Capy user who runs a third of his research through the platform keeps a context ledger for the same reason. On adjacent platforms the pattern repeats: specialized agents plus shared memory files beat one general assistant.</p>
+
+      <h3>The $0 stack in three steps</h3>
+      <ol>
+        <li><strong>Create a project and a Captain on This PC.</strong> Name it (Jarvis works), pick a free-with-ads model such as DeepSeek V4.1 Flash or GLM-5.3-Flash, and set the machine to This PC. Device threads carry no machine-time charge; the tradeoff is that your PC has to be on and the desktop app running.</li>
+        <li><strong>Paste the rules and seed the ledger.</strong> <code>AGENTS.md</code> holds the Captain's persona and guardrails; <code>CREW.md</code> holds the rules every crew thread reads. In the Captain's Drive, create <code>profile.md</code>, <code>deadlines.md</code>, <code>memory/log.md</code>, and one folder per arena: <code>sat/</code>, <code>pipeline/</code>, <code>school/</code>.</li>
+        <li><strong>Open capy.ai on your phone and message it from the app.</strong> Add to Home Screen for push. Free-with-ads models only run in app-messaged threads, so this is the $0 path, and the ad above the composer is what keeps it free.</li>
+      </ol>
+    </section>
+
+    <section id="rules">
+      <h2>The rules that decide the architecture</h2>
+      <p class="intro">Capy's docs are specific about what runs where. Four constraints shape every setup in this guide; two more keep the setup honest. All checked against the bundled Capy docs on Dec 30, 2026.</p>
+      <div class="table block">
+        <table>
+          <thead>
+            <tr><th>Rule</th><th>What it means</th><th>What you do instead</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead">Free-with-ads runs only in the Capy app</td>
+              <td>The $0 models (DeepSeek V4.1 Flash, GLM-5.3-Flash) work in threads you message from the Capy web or desktop app, including Captains, crew threads, and subagents. US, Canada, UK, and Australia only, and No ZDR: the ad partner may keep conversation data.</td>
+              <td>Message from the app. Keep passwords, SSNs, and financial-aid documents out of free-with-ads threads.</td>
+            </tr>
+            <tr>
+              <td class="lead">Automations need three things</td>
+              <td>A project, a connected model (free-with-ads cannot run automations), and a cloud machine paid from plan or balance. There are no native Linear or Sentry triggers.</td>
+              <td>Reopen the thread and say go, use an in-thread timer (up to 7 days), or a Windows Task Scheduler script calling the Capy API with a connected key.</td>
+            </tr>
+            <tr>
+              <td class="lead">No portal logins</td>
+              <td>Capy cannot sign in to Schoology, Infinite Campus, Naviance, Common App, Handshake, or College Board, and it never sends email, submits an application, or pays a fee for you.</td>
+              <td>You sign in and drop exports or screenshots into a folder; Capy researches, drafts, and tracks. You hit send.</td>
+            </tr>
+            <tr>
+              <td class="lead">No native Telegram or Discord</td>
+              <td>Slack is the native chat integration, and it needs a connected model, not free-with-ads. Telegram and Discord need custom code against the Capy API; iMessage, WhatsApp, and SMS only through third-party MCP plugins.</td>
+              <td>Phone access works today through capy.ai in a phone browser (Add to Home Screen for push) or the iOS app; there is no native Android app yet.</td>
+            </tr>
+            <tr>
+              <td class="lead">Device threads are the $0 machine</td>
+              <td>Threads on your own PC carry no machine-time charge. Cloud machines bill Capy credits from about $0.10/hr (Small) and need a plan or balance; cloud phones are Pro+ only.</td>
+              <td>Keep the Captain and its threads on This PC while the desktop app is running. Offline threads wait up to 24 hours.</td>
+            </tr>
+            <tr>
+              <td class="lead">Capy is not a source of truth</td>
+              <td>Deadlines, eligibility, and prices change, and free models can miss the hardest SAT math.</td>
+              <td>Verify every deadline and eligibility rule on the official page, date the check, and verify hard math with Python.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="use-cases">
+      <h2>Eight use cases, ranked by leverage</h2>
+      <p class="intro">Ranked by leverage and deadline proximity for a high-school junior who codes, not by novelty. The examples are tuned to a California student: FUHSD tools, College Board dates, and Bay Area programs. If you only run three, run the first three, because that is where the next 60 days of deadlines are. Add the scholarship pipeline the same week.</p>
+
+      <div class="cards two block">
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">01</span>
+            <h3>Internship Hunter + Application Engine</h3>
+            <span class="badge" data-color="accent">Start here</span>
+          </header>
+          <p class="uc-what">Finds and scores high-school-eligible internships and summer programs, builds a 50-target outreach list with a specific hook per target, drafts short personal emails, tracks follow-ups, tailors your resume per role, and runs mock interviews from the job description.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One Internship HQ thread on your PC, subagents for parallel target research, and a tracker file in Drive.</dd></div>
+            <div><dt>First step</dt><dd>Drop your resume or a project list into the thread and ask for the Jan&ndash;Feb deadline table plus the first 20 outreach targets.</dd></div>
+          </dl>
+          <p class="uc-fact">Live now, checked Dec 30: Stripe HS SWE Summer 2027 ($60/hr, San Francisco) is due Jan 7; COSMOS runs Jan 6&ndash;Feb 5; SHTEM at Stanford is due Feb 21. You send from your own email; never auto-submit.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">02</span>
+            <h3>SAT War Room</h3>
+          </header>
+          <p class="uc-what">Logs every wrong, skipped, guessed, or slow question from each Bluebook practice test by section, skill, and cause; clusters the causes; generates targeted drills and schedules fresh-question retests; keeps a one-page score trend.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One SAT War Room thread plus a <code>sat/</code> folder with <code>plan.md</code>, <code>error-log.csv</code>, and generated practice sets.</dd></div>
+            <div><dt>First step</dt><dd>Paste or screenshot your latest Bluebook score report and have it build the error log and a 30&ndash;45 minute daily plan around your bell schedule.</dd></div>
+          </dl>
+          <p class="uc-fact">Spring 2027 SAT dates: Mar 6 (register by Feb 19), May 1 (by Apr 16), Jun 5 (by May 21). Monday tutorial is 10:10&ndash;10:35 and Study Buddy peer tutoring runs in Room A207. Verify hard math with Python; never invent SAT rules or scoring curves.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">03</span>
+            <h3>College List + Naviance Scattergram Analyst</h3>
+          </header>
+          <p class="uc-what">Builds a 15&ndash;20 school balanced list (likely, target, reach) with admission stats, major strengths, deadlines, essay prompts, and net-price estimates; runs a UC A-G audit against your transcript; preps questions for your College &amp; Career Center appointment.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One thread, subagents per school cluster, and a <code>college/</code> folder for the list, the A-G audit, and per-school briefs.</dd></div>
+            <div><dt>First step</dt><dd>Book a College &amp; Career Center appointment and start collecting Naviance scattergram screenshots for target schools.</dd></div>
+          </dl>
+          <p class="uc-fact">Junior spring is the window: UC filing runs Oct 1&ndash;Nov 30, 2027, and the Common App opens Aug 1, 2027. Scattergram data is school-internal: keep it local, and never publish it.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">04</span>
+            <h3>Scholarship Pipeline + Essay Story Bank</h3>
+          </header>
+          <p class="uc-what">A reusable student profile; weekly live-web sweeps across state, local, niche, employer, and school-specific awards; every match opened and verified on the official page; a scored shortlist with deadlines; a story bank of 6&ndash;8 real stories reused across scholarship and college prompts.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One Scholarship HQ thread, a <code>scholarships/tracker.md</code>, and a story-bank file the essay coach draws from.</dd></div>
+            <div><dt>First step</dt><dd>Write down your real stories and activities, then run the first sweep and verify every hit at the source.</dd></div>
+          </dl>
+          <p class="uc-fact">Verified Dec 30: BigFuture Scholarships are open to Classes of 2027, 2028, and 2029 ($500 plus $40,000 monthly awards; complete dashboard steps to enter). Niche's no-essay $50k and $27k are currently Class of 2027 only. Guardrail: the agent coaches, you write.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">05</span>
+            <h3>Jarvis: Captain, arena threads, Drive memory</h3>
+          </header>
+          <p class="uc-what">A named Captain on your PC with <code>AGENTS.md</code> persona rules, <code>CREW.md</code> for its crew threads, a handful of skills (<code>sat-coach</code>, <code>homework-partner</code>, <code>scholarship-scout</code>, <code>internship-scout</code>, <code>cold-email</code>, <code>essay-editor</code>, <code>weekly-review</code>), and a Drive memory folder that survives between threads.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>Create a project and a Captain on This PC, seed the Drive ledger, and message it from capy.ai in your phone browser. That is the $0 path.</dd></div>
+            <div><dt>First step</dt><dd>Start with one arena (SAT) and add the others once the ledger has data. A Jarvis with no tracker files is just another chat window.</dd></div>
+          </dl>
+          <p class="uc-fact">Beyond the app, with a connected model key: a Telegram relay (<code>relay.py</code>, built and mock-tested) or a Slack DM, plus Google Workspace MCP servers on the free personal tier for Gmail, Calendar, Drive, and Tasks.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">06</span>
+            <h3>Money-Making Sprint</h3>
+          </header>
+          <p class="uc-what">Picks one offer and builds the assets: flyer or landing page, booking form, scripts, pricing research, client tracker, invoice template. Then Capy helps deliver the client work, such as websites and automations.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One Money HQ thread, subagents for pricing and market research, and a <code>money-offers.md</code> file.</dd></div>
+            <div><dt>First step</dt><dd>Pick one offer (paid SAT or STEM tutoring, local-business web and automation gigs, or a productized micro-tool) and research 10 real prospects.</dd></div>
+          </dl>
+          <p class="uc-fact">Reality check: 8 of 19 public agent-business experiments took in $0. The money comes from selling a human service with agent leverage. Under-18 contracts and payments need a parent, Fiverr and Upwork require 18+, and Capy never touches bank or payment accounts.</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">07</span>
+            <h3>School Admin Autopilot + Deadline Command Center</h3>
+          </header>
+          <p class="uc-what">You drop Schoology and Infinite Campus screenshots or exports and syllabus PDFs into a <code>school/</code> folder; a thread produces a Monday brief (assignments and exams per class, grade trend, missing work, study blocks mapped to the bell schedule, email drafts) and a unified deadline tracker with an ICS calendar file.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One School Brief thread, a <code>school/</code> drop-folder, and <code>deadlines/master.md</code>.</dd></div>
+            <div><dt>First step</dt><dd>Drop one week of screenshots and PDFs into <code>school/</code> and ask for the Monday brief.</dd></div>
+          </dl>
+          <p class="uc-fact">FUHSD runs Schoology, Infinite Campus, Naviance, and Google Workspace, not Canvas or Google Classroom. Course selection for 2027&ndash;28 happens Jan&ndash;Feb; Foothill and De Anza dual enrollment is free up to 11 units per quarter (6 in summer).</p>
+        </article>
+
+        <article class="card use-case">
+          <header class="uc-head">
+            <span class="uc-rank">08</span>
+            <h3>Ship-a-Portfolio</h3>
+          </header>
+          <p class="uc-what">Capy's core strength: ship 2&ndash;3 polished projects with a portfolio site, README, and resume bullets written from the real work.</p>
+          <dl class="uc-meta">
+            <div><dt>Setup</dt><dd>One thread per project, a <code>portfolio/</code> folder, and free-tier hosting.</dd></div>
+            <div><dt>First step</dt><dd>Pick one compounding project (an SAT error-log web app, a scholarship or deadline tracker, a local-business site, a study bot, a USACO practice tracker, a club tool) and ship the smallest working version.</dd></div>
+          </dl>
+          <p class="uc-fact">Internship and money-making applications need proof of work. This is where coding plus Capy's core loop is an unfair advantage.</p>
+        </article>
+      </div>
+
+      <h3>Bonus plays</h3>
+      <div class="cols three">
+        <div class="col">
+          <h3>Group chat for friends</h3>
+          <p>About 20 minutes and $0: invite friends (unlimited members on every plan), share a Captain with its own persona and rules, and everyone messages it from the Capy app.</p>
+        </div>
+        <div class="col">
+          <h3>Capy Ambassadors</h3>
+          <p>A free Capy Max plan, early access, and an event budget for one real Capy artifact a month. Applications are open for 100 ambassadors globally at <a href="https://capy.ai/ambassadors" target="_blank" rel="noopener">capy.ai/ambassadors</a>; a documented SAT-ops or scholarship-tracker build is the kind of artifact it asks for.</p>
+        </div>
+        <div class="col">
+          <h3>Capy API bridges</h3>
+          <p><a href="https://github.com/MLH/capy-mcp" target="_blank" rel="noopener">MLH/capy-mcp</a> exposes 102 Capy API tools to external MCP clients, and API-created threads can target your PC and a Captain. That is the path to a Telegram Jarvis or a custom PWA; documented, not live-tested here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <h2>What the evidence says works</h2>
+      <p class="intro">The research reviewed 19 working patterns and 2 hype checks across Capy and adjacent agent platforms, labelling each claim independent, practitioner, vendor, or official. Five rules held up everywhere:</p>
+      <ol>
+        <li><strong>Recurring loops beat one-off prompts.</strong> Every strong case is a standing job: a digest, a tracker that stays current, a monitor that watches deadlines.</li>
+        <li><strong>The agent owns research, drafting, and tracking; you own judgment and the send button.</strong> In every money-making run catalogued, a person stayed in the loop for approvals and shipping.</li>
+        <li><strong>In learning, engagement is the bottleneck, not explanations.</strong> The loop around practice (error log, targeted drills, scheduled retests, visible streak) is the leverage.</li>
+        <li><strong>Mass-auto-anything is losing its edge.</strong> AI-polished applications and ghostwritten essays read generic and can violate the rules.</li>
+        <li><strong>Specialized agents plus shared memory files beat one general assistant.</strong> One Captain per arena, a thread per job, and a context ledger everyone reads.</li>
+      </ol>
+
+      <div class="table block">
+        <table>
+          <thead>
+            <tr><th>Claim you hear</th><th>What the evidence shows</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead">Give an agent money and it builds a business</td>
+              <td>8 of 19 public experiments took in $0; most others made pocket change or lost money. The one six-figure case had a human making the hard judgment calls, and real money came from services where a person stayed in the loop.</td>
+            </tr>
+            <tr>
+              <td class="lead">AI tutors raise scores</td>
+              <td><a href="https://doi.org/10.26300/kner-hv33" target="_blank" rel="noopener">Khanmigo's two-year RCT</a> in 18 Tennessee middle schools found about 1.3 national percentile ranks per term, similar to Khan Academy without AI. The median student messaged the tutor on a third of practice days and in only 17% of sessions with a mistake. Engagement was the bottleneck.</td>
+            </tr>
+            <tr>
+              <td class="lead">AI applications get you hired</td>
+              <td>Writing help lifted hires about 8%, but after an AI writing tool launched on Freelancer.com, the link between cover-letter fit and callbacks fell 51%. AI-styled replies reached scheduling 27.7% of the time versus 31.5% for plainly written ones. Targeted, human, evidence-backed outreach wins.</td>
+            </tr>
+            <tr>
+              <td class="lead">AI writes your scholarship or college essays</td>
+              <td>Most providers treat ghostwriting as cheating and reviewers can tell. Coach, don't write: brainstorm, structure, and feedback, with the voice and the truth yours.</td>
+            </tr>
+            <tr>
+              <td class="lead">Faceless AI content prints money</td>
+              <td>43 agent-made Shorts drew about 5,400 views and 22 subscribers for $13.30 in production cost. Distribution is the game, and the $670-a-month slideshow agent still needed a human to press publish.</td>
+            </tr>
+            <tr>
+              <td class="lead">Jarvis in a weekend</td>
+              <td>The harness exists in Capy (Captains, device threads, Drive, MCP), but memory needs a context ledger and automations need a project plus a connected model. Capy gets closer than the alternatives; it is not one click.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Evidence labels in the research: independent (study, RCT, public audit), practitioner (named write-up or public post), vendor (product page or customer story), official (platform docs). Full source list below; outside facts checked Dec 30, 2026.</p>
+    </section>
+
+    <section id="this-week">
+      <h2>Start this week</h2>
+      <p class="intro"><strong>Checked Dec 30, 2026 &mdash; re-verify at the source before acting.</strong> The next seven days from the research, with every date verified against the official page on that date.</p>
+      <ol class="timeline block">
+        <li data-state="current">
+          <span class="when">Now &ndash; Jan 1</span>
+          <span class="what">Resume and the Stripe application</span>
+          <span class="detail">Prepare the <a href="https://app.joinhandshake.com/public/jobs/11576430" target="_blank" rel="noopener">Stripe HS Software Engineering internship</a> application for Summer 2027 ($60/hr, San Francisco, apply by Jan 7). Create a College Board account if you don't have one and start the BigFuture dashboard steps.</span>
+        </li>
+        <li>
+          <span class="when">Jan 4</span>
+          <span class="what">First School Admin brief</span>
+          <span class="detail">School resumes. Drop a week of Schoology and Infinite Campus screenshots into <code>school/</code> and ask for the Monday brief.</span>
+        </li>
+        <li>
+          <span class="when">Jan 6</span>
+          <span class="what">COSMOS application opens</span>
+          <span class="detail">COSMOS runs Jan 6&ndash;Feb 5, 2027 ($48 fee, $5,793 tuition, need-based aid available). Draft the statement of interest from the Story Bank.</span>
+        </li>
+        <li>
+          <span class="when">By Jan 10</span>
+          <span class="what">Book a College &amp; Career Center appointment</span>
+          <span class="detail">Start collecting Naviance scattergram screenshots for the college list.</span>
+        </li>
+        <li>
+          <span class="when">By Jan 15</span>
+          <span class="what">Take a Bluebook diagnostic</span>
+          <span class="detail">Start the SAT War Room plan for the May 1 test. Register by Feb 19.</span>
+        </li>
+        <li>
+          <span class="when">By Feb 21</span>
+          <span class="what">SHTEM application</span>
+          <span class="detail">Stanford Compression Forum research internship, Jun 21&ndash;Aug 6, 2027; $75 fee plus $2,500 tuition, aid available; US citizens and permanent residents, juniors and seniors.</span>
+        </li>
+      </ol>
+
+      <h3>Dates worth putting in your calendar now</h3>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>What</th><th>Details</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead">Open now</td>
+              <td><a href="https://bigfuture.collegeboard.org/help-center/whos-eligible-scholarships-bigfuture" target="_blank" rel="noopener">BigFuture Scholarships</a></td>
+              <td>Classes of 2027, 2028, and 2029; complete dashboard steps for automatic entry into $500 and $40,000 monthly awards.</td>
+            </tr>
+            <tr>
+              <td class="lead">Jan 7, 2027</td>
+              <td>Stripe HS Software Engineering internship, Summer 2027</td>
+              <td>$60/hr, San Francisco; current high school students graduating 2027 or later.</td>
+            </tr>
+            <tr>
+              <td class="lead">Jan 6 &ndash; Feb 5, 2027</td>
+              <td><a href="https://cosmos-ucop.ucdavis.edu/app/main/page/dates-deadlines" target="_blank" rel="noopener">COSMOS</a> application window</td>
+              <td>$48 fee, $5,793 tuition, need-based aid available; program Jul 5&ndash;31, 2027.</td>
+            </tr>
+            <tr>
+              <td class="lead">Feb 19, 2027</td>
+              <td><a href="https://satsuite.collegeboard.org/sat/dates-deadlines" target="_blank" rel="noopener">SAT</a> registration deadline for the Mar 6 test</td>
+              <td>Other spring dates: May 1 (register by Apr 16) and Jun 5 (register by May 21).</td>
+            </tr>
+            <tr>
+              <td class="lead">Feb 21, 2027</td>
+              <td><a href="https://compression.stanford.edu/outreach/shtem-summer-internships-high-schoolers" target="_blank" rel="noopener">SHTEM at Stanford</a> application closes</td>
+              <td>$75 fee plus $2,500 tuition, aid available; Jun 21&ndash;Aug 6, 2027; US citizens and permanent residents, juniors and seniors.</td>
+            </tr>
+            <tr>
+              <td class="lead">May 3&ndash;7 and May 10&ndash;14, 2027</td>
+              <td><a href="https://apstudents.collegeboard.org/exam-dates" target="_blank" rel="noopener">AP exams</a></td>
+              <td>In school.</td>
+            </tr>
+            <tr>
+              <td class="lead">Aug 1, 2027</td>
+              <td>Common App opens</td>
+              <td>The <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/dates-and-deadlines.html" target="_blank" rel="noopener">UC application</a> also opens Aug 1; filing runs Oct 1&ndash;Nov 30, 2027.</td>
+            </tr>
+            <tr>
+              <td class="lead">Oct 1, 2027</td>
+              <td>FAFSA and Cal Grant open</td>
+              <td>Cal Grant GPA verification is due Mar 2, 2028.</td>
+            </tr>
+            <tr>
+              <td class="lead">Jan&ndash;Feb 2027</td>
+              <td>Course selection for 2027&ndash;28</td>
+              <td><a href="https://www.foothill.edu/high-school/index.html" target="_blank" rel="noopener">Foothill</a> and De Anza dual enrollment is free up to 11 units per quarter (6 in summer).</td>
+            </tr>
+            <tr>
+              <td class="lead">Jan 4 &ndash; Jun 3, 2027</td>
+              <td><a href="https://www.fuhsd.org/about-us/general-information/calendar" target="_blank" rel="noopener">FUHSD school calendar</a></td>
+              <td>School resumes Jan 4; President's Week Feb 15&ndash;19; spring break Apr 12&ndash;16; last day Jun 3.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">All dates checked against official pages on Dec 30, 2026 &mdash; re-verify at the source before you act. Fall 2027 SAT dates (anticipated): Aug 28, Sep 18, Oct 9, Nov 6, Dec 4.</p>
+    </section>
+
+    <section id="limits">
+      <h2>What Capy can't do yet</h2>
+      <p class="intro">Set expectations before you build. These are the documented limits, and each one has a workaround in the rules above.</p>
+      <aside class="note block" data-kind="warning">
+        <strong>The honest limits</strong>
+        <ul>
+          <li>Run free-with-ads models outside the Capy app. Slack, Linear, the API, the CLI, and automations all refuse them and ask for another model.</li>
+          <li>Log into portals or act for you: no Schoology, Infinite Campus, Naviance, Common App, Handshake, or College Board sign-ins, and no sending email, submitting applications, or paying fees.</li>
+          <li>Run automations without a project, a connected model, and a cloud machine (plan or balance). There are no native Linear or Sentry triggers.</li>
+          <li>Native Telegram, Discord, or iMessage integration. Slack is native and needs a connected model; Telegram and Discord take custom code against the Capy API.</li>
+          <li>Cloud phones (Pro+ only, and they are for testing apps you build, not your personal phone) or desktop screen control on this Windows device.</li>
+          <li>Act as a reliable alarm clock: timers and watches on a device thread only fire while your PC is online.</li>
+          <li>Be a source of truth: verify deadlines, eligibility, and prices at the official page.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="sources">
+      <h2>Sources and method</h2>
+      <p class="intro">This guide distills a Dec 30&ndash;31, 2026 research pass: three parallel Capy crew threads (a capability audit against the bundled Capy docs, a real-world use-case review, and a student-life map) plus the synthesized playbook they produced.</p>
+      <ul>
+        <li><strong>Capy docs and pages:</strong> <a href="https://docs.capy.ai/models-and-pricing" target="_blank" rel="noopener">Models and pricing</a>, <a href="https://capy.ai/features/captains" target="_blank" rel="noopener">Captains</a>, <a href="https://capy.ai/free" target="_blank" rel="noopener">Free plan</a>, and the bundled Capy docs, checked Dec 30, 2026.</li>
+        <li><strong>Official deadline pages:</strong> <a href="https://satsuite.collegeboard.org/sat/dates-deadlines" target="_blank" rel="noopener">College Board SAT dates</a>, <a href="https://apstudents.collegeboard.org/exam-dates" target="_blank" rel="noopener">AP exam dates</a>, <a href="https://bigfuture.collegeboard.org/help-center/whos-eligible-scholarships-bigfuture" target="_blank" rel="noopener">BigFuture eligibility</a>, <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/dates-and-deadlines.html" target="_blank" rel="noopener">UC dates and deadlines</a>, <a href="https://www.fuhsd.org/about-us/general-information/calendar" target="_blank" rel="noopener">FUHSD calendar</a>, <a href="https://www.foothill.edu/high-school/index.html" target="_blank" rel="noopener">Foothill dual enrollment</a>, <a href="https://cosmos-ucop.ucdavis.edu/app/main/page/dates-deadlines" target="_blank" rel="noopener">COSMOS dates</a>, <a href="https://compression.stanford.edu/outreach/shtem-summer-internships-high-schoolers" target="_blank" rel="noopener">SHTEM</a>, and the <a href="https://app.joinhandshake.com/public/jobs/11576430" target="_blank" rel="noopener">Stripe Handshake listing</a>, all checked Dec 30, 2026.</li>
+        <li><strong>Independent evidence:</strong> <a href="https://doi.org/10.26300/kner-hv33" target="_blank" rel="noopener">Khanmigo two-year RCT</a> (Oreopoulos &amp; Low, 2026), <a href="https://www.pin.com/blog/ai-generated-resumes-report/" target="_blank" rel="noopener">Pin 2026 AI Application Report</a>, and the <a href="https://bananafest-destiny.com/zoo/how-much-money-ai-agents-made-public-experiments" target="_blank" rel="noopener">public audit of 19 agent-business experiments</a>.</li>
+        <li><strong>Community and practitioner reports:</strong> a 15-year-old founder's Captain-per-project posts, a Capy user's context-ledger write-up, Capy's <a href="https://capy.ai/features/captains" target="_blank" rel="noopener">Captains page</a>, and the <a href="https://www.fastweb.com/directory/scholarships-for-high-school-juniors" target="_blank" rel="noopener">Fastweb high-school junior directory</a>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Built by Janmejay Khandelwal, a junior at Monta Vista High School who codes &mdash; <a href="https://github.com/basilisk9" target="_blank" rel="noopener">@basilisk9 on GitHub</a></p>
+      <p>Starter kit: <a href="https://github.com/basilisk9/Capy-Student-Kit" target="_blank" rel="noopener">capy-student-kit</a></p>
+      <p>Researched with my Capy Captain and crew threads, Dec 30&ndash;31, 2026. Capy facts come from the bundled docs; outside facts (deadlines, prices, program details) were checked against official pages on Dec 30, 2026 and should be re-verified before acting. An independent guide, not a Capy publication.</p>
+    </footer>
+  </main>
+</body>
+</html>

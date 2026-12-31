@@ -87,6 +87,4 @@ MIT — see [`LICENSE`](LICENSE). The MIT license covers the whole repo (templat
 
 ## Author
 
-[PLACEHOLDER: Janmejay Khandelwal · GitHub handle · X handle]
-
-Ready to publish? Follow [`PUBLISHING.md`](PUBLISHING.md) — it has the exact `git` and `gh` commands.
+Janmejay Khandelwal · [@basilisk9](https://github.com/basilisk9)
